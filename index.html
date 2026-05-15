@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>$MEMESHIT :: jd won. the chart agrees.</title>
+  <meta name="description" content="$MEMESHIT — solana meme coin inspired by jd's shit dump art. not financial advice.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="$MEMESHIT — jd won, the chart agrees">
+  <meta property="og:description" content="solana meme coin inspired by jd's shit dump art. not financial advice.">
+  <meta property="og:image" content="/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0d0a07;
+      --bg1: #1a140e;
+      --bg2: #281e15;
+      --ink0: #f5e6c8;
+      --ink1: #d2c5ab;
+      --ink-mute: #8d8371;
+      --line: #302b24;
+      --line-strong: #534c41;
+      --accent: #8b4513;
+      --accent-soft: #3f220c;
+      --accent-hot: #c1601a;
+      --display: 'Rubik Mono One', 'Impact', sans-serif;
+      --body: 'Space Grotesk', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--mono);
+      font-size: 14px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px),
+        radial-gradient(1200px 600px at 20% -10%, rgba(193,96,26,.12), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(139,69,19,.18), transparent 60%);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.06) 2px 3px);
+      z-index: 1;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence baseFrequency='.9' /></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");
+      opacity: .05; mix-blend-mode: overlay;
+    }
+    main, header, footer, section { position: relative; z-index: 2; }
+    a { color: var(--accent-hot); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { background: var(--accent-hot); color: var(--bg0); text-decoration: none; }
+
+    .top-marker {
+      padding: 10px 16px; border-bottom: 1px solid var(--ink0);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      background: var(--bg0); color: var(--ink-mute);
+    }
+    .top-marker .blink { color: var(--accent-hot); animation: blink 1.4s steps(2,end) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* HERO */
+    .hero {
+      padding: clamp(48px, 8vw, 120px) clamp(16px, 4vw, 40px);
+      border-bottom: 2px solid var(--ink0); position: relative;
+    }
+    .hero .bracket { font-family: var(--mono); font-size: 12px; color: var(--accent-hot); letter-spacing: 0.1em; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 14vw, 180px); line-height: 0.86; letter-spacing: -0.04em;
+      margin: 18px 0;
+      text-transform: lowercase;
+      word-break: break-word;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent-hot); position: relative; }
+    .hero h1 em::after {
+      content: "_"; animation: blink 1.4s steps(2,end) infinite; color: var(--accent-hot);
+    }
+    .hero .sub {
+      font-family: var(--mono); font-size: 14px; line-height: 1.6;
+      max-width: 64ch; color: var(--ink1);
+      padding: 16px; border: 1px solid var(--ink0); background: var(--bg1);
+      margin-top: 28px;
+    }
+    .hero .sub::before { content: "$ cat README.md"; display: block; color: var(--accent-hot); margin-bottom: 8px; font-size: 11px; opacity: .8; }
+    .hero .poo-rain {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; opacity: .1;
+      font-size: 80px;
+    }
+    .hero .poo-rain span {
+      position: absolute; top: -10%;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(120vh) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero .poo-rain { display: none; } }
+
+    /* MARQUEE */
+    .marquee {
+      overflow: hidden; white-space: nowrap;
+      padding: 14px 0; border-bottom: 2px solid var(--ink0);
+      background: var(--accent-hot); color: var(--bg0);
+      font-family: var(--display); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .marquee-track { display: inline-block; animation: scroll 32s linear infinite; padding-left: 100%; }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    .marquee span { padding: 0 24px; }
+
+    /* CTAs */
+    .ctas {
+      padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 40px);
+      border-bottom: 2px solid var(--ink0);
+      display: flex; flex-wrap: wrap; gap: 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 24px;
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 2px solid var(--ink0); background: var(--bg0); color: var(--ink0);
+      text-decoration: none; cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+    }
+    .btn:hover { background: var(--accent-hot); color: var(--bg0); border-color: var(--accent-hot); transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink0); }
+    .btn-primary { background: var(--accent-hot); color: var(--bg0); border-color: var(--accent-hot); }
+    .btn-primary:hover { background: var(--bg0); color: var(--accent-hot); border-color: var(--ink0); box-shadow: 4px 4px 0 var(--accent-hot); }
+
+    /* GENERIC STACK BLOCK */
+    .composed {
+      padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 40px);
+      border-bottom: 2px solid var(--ink0); position: relative;
+    }
+    .composed::after {
+      content: "💩"; position: absolute; right: 16px; bottom: 12px;
+      font-size: 20px; opacity: .25; filter: grayscale(.5);
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--accent-hot); margin-bottom: 14px;
+    }
+    .composed h2 {
+      font-family: var(--display);
+      font-size: clamp(28px, 5vw, 52px); line-height: 1.0; letter-spacing: -0.025em;
+      text-transform: uppercase;
+      max-width: 22ch;
+    }
+    .composed p { color: var(--ink1); margin-top: 14px; max-width: 64ch; font-size: 15px; }
+    .composed h2 em { font-style: normal; color: var(--accent-hot); }
+
+    /* manifesto */
+    .composed-manifesto p + p { margin-top: 18px; }
+    .composed-manifesto p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; float: left;
+      line-height: .85; padding: 8px 14px 0 0; color: var(--accent-hot);
+    }
+
+    /* stat-block */
+    .stat-grid {
+      margin-top: 32px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0; border: 2px solid var(--ink0);
+    }
+    .stat-grid .stat {
+      padding: 24px 18px;
+      border-right: 1px dashed var(--line-strong);
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .stat-grid .stat:nth-child(odd) { background: var(--bg1); }
+    .stat .value {
+      font-family: var(--display); font-size: clamp(28px, 4vw, 44px);
+      color: var(--ink0); line-height: 1; letter-spacing: -.02em;
+      font-feature-settings: "tnum","zero";
+    }
+    .stat .value.muted { color: var(--ink-mute); font-size: clamp(14px,2vw,18px); font-family: var(--mono); }
+    .stat .label {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--ink-mute); margin-top: 10px;
+    }
+    .stat .label .v { color: var(--accent-hot); }
+
+    /* narrative-quote */
+    .composed-narrative-quote p {
+      font-family: var(--body); font-size: clamp(16px, 2vw, 19px);
+      max-width: 60ch; margin-top: 20px; color: var(--ink0);
+    }
+    .composed-narrative-quote p::first-letter {
+      font-family: var(--display); font-size: 3.4em; float: left;
+      line-height: .85; padding: 6px 12px 0 0; color: var(--accent-hot);
+    }
+    .composed-narrative-quote .unverified {
+      display: inline-block; margin-top: 24px; padding: 4px 10px;
+      border: 1px dashed var(--accent-hot); color: var(--accent-hot);
+      font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    }
+
+    /* three-pillars (4-phase grid here) */
+    .pillars {
+      margin-top: 32px;
+      display: grid; gap: 0;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      border: 2px solid var(--ink0);
+    }
+    .pillar {
+      padding: 22px;
+      border-right: 1px dashed var(--line-strong);
+      border-bottom: 1px dashed var(--line-strong);
+      background: var(--bg1);
+    }
+    .pillar:nth-child(odd) { background: var(--bg0); }
+    .pillar h3 {
+      font-family: var(--display); font-size: 18px;
+      text-transform: uppercase; letter-spacing: -0.01em; color: var(--accent-hot);
+    }
+    .pillar p { margin-top: 8px; color: var(--ink1); font-size: 14px; }
+
+    /* gallery */
+    .composed-gallery .scribbles {
+      margin-top: 28px;
+      display: grid; gap: 0;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      border: 2px solid var(--ink0);
+    }
+    .scribble {
+      aspect-ratio: 1/1; position: relative; background: var(--bg1);
+      border-right: 1px dashed var(--line-strong);
+      border-bottom: 1px dashed var(--line-strong);
+      overflow: hidden;
+    }
+    .scribble svg { width: 100%; height: 100%; display: block; }
+    .scribble .cap {
+      position: absolute; bottom: 8px; left: 10px; font-family: var(--mono);
+      font-size: 10px; color: var(--ink-mute); letter-spacing: .14em; text-transform: uppercase;
+    }
+
+    /* list-grid (how to ape) */
+    .steps {
+      margin-top: 28px; list-style: none; counter-reset: step;
+      display: grid; gap: 0;
+      grid-template-columns: 1fr; border: 2px solid var(--ink0);
+    }
+    .steps li {
+      counter-increment: step;
+      padding: 20px 22px;
+      display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center;
+      border-bottom: 1px dashed var(--line-strong);
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps li:nth-child(odd) { background: var(--bg1); }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--display); font-size: 28px; color: var(--accent-hot);
+    }
+    .steps li p { margin: 0; color: var(--ink0); font-size: 15px; max-width: none; }
+
+    /* cta-band disclaimer */
+    .composed-cta-band {
+      background: var(--accent-soft);
+      border-top: 2px solid var(--accent-hot);
+      border-bottom: 2px solid var(--accent-hot);
+    }
+    .composed-cta-band h2 { color: var(--ink0); }
+    .composed-cta-band p { color: var(--ink1); }
+    .composed-cta-band .smalltext {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--ink-mute); margin-top: 24px;
+    }
+
+    /* ascii art divider */
+    .ascii-art {
+      font-family: var(--mono); font-size: 11px; line-height: 1.2;
+      white-space: pre; color: var(--accent-hot);
+      padding: 22px; border: 1px solid var(--ink0); background: var(--bg1);
+      overflow-x: auto;
+      margin-top: 28px;
+    }
+
+    /* notice block — unverified */
+    .notice {
+      margin-top: 22px; padding: 14px 16px;
+      border: 1px dashed var(--accent-hot); background: rgba(193,96,26,.08);
+      color: var(--ink1); font-family: var(--mono); font-size: 12px;
+      max-width: 64ch;
+    }
+    .notice b { color: var(--accent-hot); letter-spacing: .14em; }
+
+    footer {
+      padding: clamp(40px, 5vw, 64px) clamp(16px, 4vw, 40px);
+      display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+    footer .links a { color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .glitch { animation: glitch 7s steps(40, end) infinite; }
+      @keyframes glitch {
+        0%, 92%, 100% { transform: translate(0,0); filter: none; }
+        93% { transform: translate(2px, -1px); filter: hue-rotate(15deg); }
+        94% { transform: translate(-2px, 1px); filter: hue-rotate(-15deg); }
+        95% { transform: translate(1px, 2px); filter: hue-rotate(5deg); }
+        96% { transform: translate(0, 0); filter: none; }
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-marker" role="banner">
+  <span>// $MEMESHIT // SOLANA // PUMP.FUN</span>
+  <span class="blink">● live shitpost · 2026-05-15</span>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="title">
+  <div class="poo-rain" aria-hidden="true">
+    <span style="left:8%; animation-duration: 14s; animation-delay: -2s;">💩</span>
+    <span style="left:22%; animation-duration: 19s; animation-delay: -7s;">💩</span>
+    <span style="left:38%; animation-duration: 16s; animation-delay: -1s;">💩</span>
+    <span style="left:55%; animation-duration: 22s; animation-delay: -10s;">💩</span>
+    <span style="left:68%; animation-duration: 17s; animation-delay: -4s;">💩</span>
+    <span style="left:82%; animation-duration: 13s; animation-delay: -9s;">💩</span>
+    <span style="left:92%; animation-duration: 20s; animation-delay: -3s;">💩</span>
+  </div>
+  <span class="bracket">&lt;hero&gt;</span>
+  <h1 id="title" class="glitch">jd <em>won</em>.<br>the chart agrees.</h1>
+  <span class="bracket">&lt;/hero&gt;</span>
+  <div class="sub">
+    $memeshit is a solana shitpost-core meme coin inspired by jd's "shit dump" art.
+    no roadmap. no team. no shame. ticker not deployed yet — when it drops, this page
+    points to pump.fun. until then, vibes only.
+  </div>
+</section>
+
+<div class="marquee" role="presentation">
+  <div class="marquee-track">
+    <span>$MEMESHIT</span><span>JD WON</span><span>SHIT DUMP ART</span><span>SOLANA</span><span>PUMP.FUN</span><span>NOT FINANCIAL ADVICE</span><span>$MEMESHIT</span><span>JD WON</span><span>SHIT DUMP ART</span><span>SOLANA</span><span>PUMP.FUN</span><span>NOT FINANCIAL ADVICE</span>
+  </div>
+</div>
+
+<section class="ctas" aria-label="actions">
+  <a href="https://pump.fun" target="_blank" rel="noopener" class="btn btn-primary">&gt;&gt; buy on pump.fun</a>
+  <a href="https://dexscreener.com/solana" target="_blank" rel="noopener" class="btn">&gt; view chart</a>
+  <a href="#how-to" class="btn">&gt; how to ape</a>
+</section>
+
+<!-- 01 MANIFESTO -->
+<section class="composed composed-manifesto" id="thesis" aria-labelledby="h-thesis">
+  <span class="eyebrow">01 · thesis</span>
+  <h2 id="h-thesis">after a long day of art, one truth emerged.</h2>
+  <p>jd's shit dump art wins. by far. it's not close.</p>
+  <p>so we did the only rational thing: we tokenized the cope.</p>
+  <p>$memeshit is not financial advice. it is barely art advice.</p>
+  <pre class="ascii-art">
+   .-""""-.
+  /        \\
+ |  $MEME   |
+ |  SHIT    |        ____
+  \\        /  ===&gt;  / JD \\
+   '------'         \\____/
+    | || |          " won "
+    | || |
+   _|_||_|_
+  jd dumped. the chart pumped.
+  </pre>
+</section>
+
+<!-- 02 STAT BLOCK -->
+<section class="composed composed-stat-block" id="tokenomics" aria-labelledby="h-tokenomics">
+  <span class="eyebrow">02 · tokenomics (such as they are)</span>
+  <h2 id="h-tokenomics">the numbers (allegedly).</h2>
+  <div class="stat-grid" role="list">
+    <div class="stat" role="listitem">
+      <div class="value muted">tbd at launch</div>
+      <div class="label">total supply</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="value muted">tbd at launch</div>
+      <div class="label">lp burned</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="value">0%</div>
+      <div class="label">tax</div>
+    </div>
+    <div class="stat" role="listitem">
+      <div class="value">100%</div>
+      <div class="label"><span class="v">shit</span></div>
+    </div>
+  </div>
+  <div class="notice"><b>note —</b> supply &amp; lp values fill in once the token actually deploys on pump.fun. nothing on chain yet. don't ape ghosts.</div>
+</section>
+
+<!-- 03 NARRATIVE-QUOTE / ORIGIN -->
+<section class="composed composed-narrative-quote" id="origin" aria-labelledby="h-origin">
+  <span class="eyebrow">03 · origin</span>
+  <h2 id="h-origin">how it started.</h2>
+  <p>
+    after a full day of art, the gc came to a consensus: jd's shit dump pieces win. not "win the day."
+    win the whole bracket. one of those rare convergences where the chart, the cope, and the comedy all
+    pointed at the same crumpled napkin. so we did the dumb honest thing — we named the coin after the
+    feeling. (real piece, real story, real jd consent: pending.)
+  </p>
+  <span class="unverified">⚠ creator credit + image rights pending jd's nod</span>
+</section>
+
+<!-- 04 THREE-PILLARS / ROADMAP -->
+<section class="composed composed-three-pillars" id="phases" aria-labelledby="h-phases">
+  <span class="eyebrow">04 · roadmap (the four stages of shit)</span>
+  <h2 id="h-phases">phases.</h2>
+  <div class="pillars" role="list">
+    <div class="pillar" role="listitem">
+      <h3>phase 1</h3>
+      <p>launch. cope. refresh chart.</p>
+    </div>
+    <div class="pillar" role="listitem">
+      <h3>phase 2</h3>
+      <p>memes hit timeline. someone makes a worse logo than ours. we adopt it.</p>
+    </div>
+    <div class="pillar" role="listitem">
+      <h3>phase 3</h3>
+      <p>jd does another shit dump piece. we mint it. price goes ↑ or ↓. mostly sideways.</p>
+    </div>
+    <div class="pillar" role="listitem">
+      <h3>phase 4</h3>
+      <p>valhalla. or zero. probably zero.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 GALLERY -->
+<section class="composed composed-gallery" id="gallery" aria-labelledby="h-gallery">
+  <span class="eyebrow">05 · the art that started it</span>
+  <h2 id="h-gallery">shit dump: a retrospective.</h2>
+  <p>scribbles, smears, and the occasional masterpiece. all by jd. (real pieces pending creator approval — these are placeholder doodles drawn by the wind.)</p>
+  <div class="scribbles" role="list">
+    <div class="scribble" role="listitem" aria-label="placeholder scribble">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <rect width="200" height="200" fill="#1a140e"/>
+        <path d="M30 150 C 60 60, 120 200, 170 80" stroke="#c1601a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M40 60 Q 90 100, 60 150 T 160 170" stroke="#f5e6c8" stroke-width="3" fill="none" opacity="0.7"/>
+        <circle cx="150" cy="50" r="12" fill="#8b4513" opacity="0.7"/>
+      </svg>
+      <span class="cap">untitled // 01</span>
+    </div>
+    <div class="scribble" role="listitem" aria-label="placeholder scribble">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <rect width="200" height="200" fill="#0d0a07"/>
+        <path d="M20 100 Q 100 0, 180 100 T 20 100" stroke="#8b4513" stroke-width="10" fill="none"/>
+        <path d="M40 140 L 160 60" stroke="#f5e6c8" stroke-width="2"/>
+        <path d="M50 50 l10 10 m-10 0 l10 -10" stroke="#c1601a" stroke-width="3"/>
+      </svg>
+      <span class="cap">shit dump // 02</span>
+    </div>
+    <div class="scribble" role="listitem" aria-label="placeholder scribble">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <rect width="200" height="200" fill="#1a140e"/>
+        <ellipse cx="100" cy="120" rx="70" ry="40" fill="#8b4513" opacity="0.8"/>
+        <ellipse cx="100" cy="100" rx="50" ry="30" fill="#c1601a" opacity="0.7"/>
+        <ellipse cx="100" cy="80" rx="30" ry="20" fill="#f5e6c8" opacity="0.5"/>
+        <path d="M70 70 Q 100 50, 130 70" stroke="#f5e6c8" stroke-width="2" fill="none"/>
+      </svg>
+      <span class="cap">soft serve // 03</span>
+    </div>
+    <div class="scribble" role="listitem" aria-label="placeholder scribble">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <rect width="200" height="200" fill="#0d0a07"/>
+        <path d="M10 180 L 80 100 L 130 160 L 190 40" stroke="#c1601a" stroke-width="4" fill="none"/>
+        <path d="M10 180 L 80 100 L 130 160 L 190 40 L 190 200 L 10 200 Z" fill="#8b4513" opacity="0.35"/>
+        <text x="100" y="30" text-anchor="middle" fill="#f5e6c8" font-family="JetBrains Mono" font-size="14" letter-spacing="2">CHART.</text>
+      </svg>
+      <span class="cap">cope chart // 04</span>
+    </div>
+  </div>
+</section>
+
+<!-- 06 LIST GRID HOW TO APE -->
+<section class="composed composed-list-grid" id="how-to" aria-labelledby="h-how">
+  <span class="eyebrow">06 · how to ape</span>
+  <h2 id="h-how">four steps.</h2>
+  <ol class="steps">
+    <li><p>get a solana wallet — phantom, solflare, whatever you can stomach.</p></li>
+    <li><p>fund it with SOL. half a SOL is more than enough to embarrass yourself.</p></li>
+    <li><p>once $memeshit deploys, the buy button up top points to pump.fun. paste the ca, set slippage to "yes," send it.</p></li>
+    <li><p>post the chart in the gc. touch grass after. (optional. mostly optional.)</p></li>
+  </ol>
+  <div class="notice"><b>status —</b> pump.fun link goes live the moment the token deploys. follow the creator for the ca drop.</div>
+</section>
+
+<!-- 07 CTA-BAND DISCLAIMER -->
+<section class="composed composed-cta-band" aria-labelledby="h-disclaimer">
+  <span class="eyebrow">07 · disclaimer</span>
+  <h2 id="h-disclaimer">this is a joke. the chart is also a joke.</h2>
+  <p>$memeshit is a meme coin with no intrinsic value, no team promises, no roadmap obligations. do not invest more than you can afford to lose. not financial advice. probably bad financial advice.</p>
+  <div class="smalltext">// be nice to jd. credit the artist. don't ape ghosts. //</div>
+</section>
+
+</main>
+
+<footer role="contentinfo">
+  <span>made for @AbsNBDY · 2026-05-15 · shitpost-core ✶ solana ✶ jd won</span>
+  <div class="links">
+    <a href="https://pump.fun" target="_blank" rel="noopener">pump.fun ↗</a>
+    <a href="https://dexscreener.com/solana" target="_blank" rel="noopener">dexscreener ↗</a>
+    <a href="https://jellyjelly.com/@AbsNBDY" target="_blank" rel="noopener">@AbsNBDY ↗</a>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
